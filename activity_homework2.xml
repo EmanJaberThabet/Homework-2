@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".Homework2">
+
+    <!-- 1. Top Bar Section -->
+    <RelativeLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:padding="16dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/back_button_desc"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/outline_arrow_back_24"
+            app:tint="@color/black" />
+
+        <ImageButton
+            android:id="@+id/btn_edit"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/app_name"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/baseline_edit_square_24"
+            app:tint="@color/teal_green" />
+    </RelativeLayout>
+
+    <!-- 2. Bottom Navigation Bar Section -->
+    <RelativeLayout
+        android:id="@+id/bottom_nav_container"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="10dp"
+        android:padding="8dp">
+
+        <RelativeLayout
+            android:id="@+id/btn_profile_container"
+            android:layout_width="120dp"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_pill"
+            android:gravity="center"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:id="@+id/img_profile_icon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_centerVertical="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/baseline_person_24"
+                app:tint="@color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/img_profile_icon"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="8dp"
+                android:text="@string/profile_label"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <ImageView
+            android:id="@+id/img_nav_cart"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/btn_profile_container"
+            android:layout_marginEnd="40dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/outline_shopping_cart_24"
+            app:tint="@color/black" />
+
+        <ImageView
+            android:id="@+id/img_nav_bell"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/img_nav_cart"
+            android:layout_marginEnd="40dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/bell"
+            app:tint="@color/black" />
+
+        <ImageView
+            android:id="@+id/img_nav_home"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/img_nav_bell"
+            android:layout_marginEnd="40dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/outline_home_24"
+            app:tint="@color/black" />
+
+    </RelativeLayout>
+    <!-- 3. Scrollable Main Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottom_nav_container"
+        android:layout_below="@id/top_bar"
+        android:scrollbars="none">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="20dp">
+
+            <!-- Profile Info Section -->
+            <RelativeLayout
+                android:id="@+id/profile_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/profile_image"
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_centerHorizontal="true"
+                    android:background="@drawable/bg_circle"
+                    android:contentDescription="@string/profile_image_desc"
+                    android:padding="4dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/johan_smith"
+                    app:shapeAppearanceOverlay="@style/CircleImage" />
+
+                <TextView
+                    android:id="@+id/text_user_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/profile_image"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/user_name"
+                    android:textColor="@color/black"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_country"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/text_user_name"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/cuntry"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+            </RelativeLayout>
+
+            <!-- Stats Card Section (Relative Implementation) -->
+            <RelativeLayout
+                android:id="@+id/stats_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/profile_info"
+                android:layout_margin="20dp"
+                android:background="@drawable/bg_stats_card"
+                android:padding="20dp">
+
+                <!-- Using IDs and layout rules to mimic the 3-column effect in RelativeLayout -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_stats_card"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp">
+
+                    <RelativeLayout
+                        android:id="@+id/stat_orders"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/label_orders"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:text="@string/stat_orders_label"
+                            android:textColor="@color/white"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/label_orders"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/stat_orders_value"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                             />
+                    </RelativeLayout>
+
+                    <View
+                        android:id="@+id/divider1"
+                        android:layout_width="1dp"
+                        android:layout_height="40dp"
+                        android:layout_toStartOf="@id/stat_orders"
+                        android:layout_marginEnd="10dp"
+                        android:layout_centerVertical="true"
+                        android:background="#F8FFFFFF" />
+
+                    <RelativeLayout
+                        android:id="@+id/stat_balance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@id/divider1"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/label_balance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:text="@string/stat_balance_label"
+                            android:textColor="@color/white"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/label_balance"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/stat_balance_value"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                             />
+                    </RelativeLayout>
+
+                    <View
+                        android:id="@+id/divider2"
+                        android:layout_width="2dp"
+                        android:layout_height="40dp"
+                        android:layout_toEndOf="@id/stat_orders"
+                        android:layout_marginStart="10dp"
+                        android:layout_centerVertical="true"
+                        android:background="#F8FFFFFF" />
+
+                    <RelativeLayout
+                        android:id="@+id/stat_spent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toEndOf="@id/divider2"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/label_spent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:text="@string/stat_spent_label"
+                            android:textColor="@color/white"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/label_spent"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/stat_spent_value"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            />
+                    </RelativeLayout>
+
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- Menu List Section -->
+            <RelativeLayout
+                android:id="@+id/menu_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/stats_card"
+                android:paddingHorizontal="30dp">
+
+                <!-- Row 1 -->
+                <RelativeLayout
+                    android:id="@+id/row_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_info"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/baseline_person_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_info"
+                        android:text="@string/menu_personal_info"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 2 -->
+                <RelativeLayout
+                    android:id="@+id/row_order"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_info"
+                    android:importantForAccessibility="no"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_order"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/outline_shopping_cart_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_order"
+                        android:text="@string/menu_your_order"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 3 -->
+                <RelativeLayout
+                    android:id="@+id/row_fav"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_order"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_fav"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/baseline_favorite_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_fav"
+                        android:text="@string/menu_your_favourites"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 4 -->
+                <RelativeLayout
+                    android:id="@+id/row_pay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_fav"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_pay"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/outline_payment_card_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_pay"
+                        android:text="@string/menu_payment"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 5 (Recommended) -->
+                <RelativeLayout
+                    android:id="@+id/row_rec"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_pay"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_rec"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/outline_recommend_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_rec"
+                        android:text="@string/menu_recommended_shops"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 6 (Nearest) -->
+                <RelativeLayout
+                    android:id="@+id/row_near"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_rec"
+                    android:importantForAccessibility="no"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_near"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/outline_location_on_24"
+                        app:tint="@color/teal_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_near"
+                        android:text="@string/menu_nearest_shop"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+
+                <!-- Row 7 (Logout) -->
+                <RelativeLayout
+                    android:id="@+id/row_out"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/row_near"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:id="@+id/icon_out"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/outline_logout_24"
+                        android:rotation="180"
+                        app:tint="@color/black" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/icon_out"
+                        android:text="@string/menu_logout"
+                        android:textColor="@color/black"
+                        android:textSize="14sp" />
+                </RelativeLayout>
+            </RelativeLayout>
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>

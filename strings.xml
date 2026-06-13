@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">My First Application</string>
+    <string name="homework_title">Homework 1</string>
+    <string name="Hello">Hello Android!</string>
+    <string name="Great">You are doing great!</string>
+    <string name="Keep">Keep going!</string>
+    <string name="nice">Have a nice day!</string>
+    <string name="Task">Task completed!</string>
+    <string name="smile">Well done!</string>
+    <string name="learn">Keep learning!</string>
+    <string name="forget">Don\'t forget to practice!</string>
+    <string name="back_button_desc">Back Button</string>
+    <string name="profile_image_desc">Profile Image</string>
+    <string name="user_name">Johan Smith</string>
+    <string name="cuntry">California, USA</string>
+    <string name="stat_balance_label">Balance</string>
+    <string name="stat_balance_value">00.00</string>
+    <string name="stat_orders_label">Orders</string>
+    <string name="stat_orders_value">10</string>
+    <string name="stat_spent_label">Total Spent</string>
+    <string name="stat_spent_value">000.0</string>
+    <string name="menu_personal_info">Personal Information</string>
+    <string name="menu_your_order">Your Order</string>
+    <string name="menu_your_favourites">Your Favourites</string>
+    <string name="menu_payment">Payment</string>
+    <string name="menu_recommended_shops">Recommended Shops</string>
+    <string name="menu_nearest_shop">Nearest Shop</string>
+    <string name="menu_logout">Logout</string>
+    <string name="profile_label">Profile</string>
+    <string name="home_desc">Home</string>
+    <string name="notifications_desc">Notifications</string>
+    <string name="done_desc">Done Tasks</string>
+    <string name="logo">My Logo</string>
+    <string name="Email">Email Address</string>
+</resources>
